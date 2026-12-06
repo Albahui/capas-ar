@@ -44,6 +44,24 @@ h2 { margin: 0 0 12px; font-size: 1.35rem; color: var(--azul); }
 .barra-inf .btn { flex: 1; padding: 0 6px; white-space: nowrap; }
 .barra-inf #btn-siguiente { flex: 1.5; }
 
+/* Pila de capas en la barra superior */
+.pila { display: flex; gap: 4px; margin-top: 4px; }
+.pila button { flex: 1; min-height: 34px; border-radius: 8px; border: 2px solid var(--c); background: #fff; color: var(--texto); font-size: .72rem; font-weight: 700; padding: 0 2px; cursor: pointer; }
+.pila button.hecha { background: color-mix(in srgb, var(--c) 30%, white); }
+.pila button.actual { background: var(--c); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--c); }
+.pila button.pendiente { opacity: .55; border-style: dashed; }
+
+/* Resumen de la capa actual, sobre la barra inferior */
+.resumen { position: absolute; left: 10px; right: 10px; bottom: calc(78px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); border-radius: 14px; padding: 10px 14px; border-left: 6px solid var(--c, var(--azul)); pointer-events: auto; box-shadow: 0 2px 12px rgba(0,0,0,.2); }
+.resumen p { margin: 0; line-height: 1.35; font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.chip { background: #f1f3f6; border-radius: 8px; padding: 4px 8px; font-size: .82rem; }
+.chip b { color: var(--azul); }
+.chip code { font-family: ui-monospace, Menlo, monospace; }
+.pista { margin-top: 6px !important; font-size: .8rem !important; color: var(--suave); }
+.resumen.entra { animation: entra .35s ease-out; }
+@keyframes entra { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+
 .ficha { position: absolute; left: 10px; right: 10px; bottom: calc(80px + env(safe-area-inset-bottom)); background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 20px rgba(0,0,0,.25); max-height: 45vh; overflow-y: auto; }
 .ficha-cab { display: flex; align-items: center; gap: 10px; }
 .ficha-cab h3 { flex: 1; margin: 0; font-size: 1.05rem; }
