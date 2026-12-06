@@ -1,0 +1,69 @@
+:root {
+  --azul: #1d3557;
+  --texto: #14213d;
+  --suave: #5c677d;
+  --fondo: #f4f1ea;
+  --ok: #1b7f5f;
+  --mal: #b3261e;
+  --toque: 48px; /* objetivos táctiles por encima de 44 pt */
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); }
+html { background: #000; }
+body { background: transparent; } /* si el body tuviera fondo, taparía el vídeo de la cámara */
+
+/* Pantallas a pantalla completa (inicio, ayuda, cuestionario, resultado) */
+.pantalla { display: none; position: fixed; inset: 0; z-index: 20; background: var(--fondo); overflow-y: auto; padding: 24px 16px; }
+.pantalla.activa { display: flex; align-items: flex-start; justify-content: center; }
+.tarjeta-ui { width: 100%; max-width: 440px; background: #fff; border-radius: 20px; padding: 24px 20px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+h1 { margin: 0; font-size: 2rem; color: var(--azul); }
+h2 { margin: 0 0 12px; font-size: 1.35rem; color: var(--azul); }
+.sub { margin: 4px 0 16px; color: var(--suave); }
+.mini-tarjeta { width: 100%; border-radius: 10px; margin-bottom: 12px; }
+.pasos { padding-left: 20px; line-height: 1.5; margin: 0 0 12px; }
+.pasos li { margin-bottom: 6px; }
+.privacidad { background: #e8f1ee; border-radius: 10px; padding: 10px 12px; font-size: .92rem; margin: 0 0 16px; }
+
+.btn, .btn-icono { min-height: var(--toque); border-radius: 12px; border: 2px solid var(--azul); background: #fff; color: var(--azul); font-size: 1rem; font-weight: 600; padding: 0 14px; cursor: pointer; }
+.btn-icono { min-width: var(--toque); padding: 0; font-size: 1.2rem; }
+.btn.primario { background: var(--azul); color: #fff; }
+.tarjeta-ui .btn { width: 100%; margin-top: 8px; }
+.btn:disabled { opacity: .4; }
+.btn:focus-visible, .btn-icono:focus-visible { outline: 3px solid #f4a261; outline-offset: 2px; }
+
+/* HUD de la vista de RA: texto siempre en pantalla, con fondo opaco */
+#hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+.barra-sup, .barra-inf, .ficha { pointer-events: auto; }
+.barra-sup { position: absolute; top: 0; left: 0; right: 0; padding: calc(10px + env(safe-area-inset-top)) 12px 10px; background: rgba(255,255,255,.96); display: flex; flex-direction: column; gap: 4px; }
+.estado { font-size: .9rem; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.estado::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #c9a227; }
+.estado.detectada::before { background: var(--ok); }
+.estado.perdida::before { background: var(--mal); }
+.capa-actual { font-size: 1.15rem; font-weight: 700; color: var(--azul); }
+.barra-inf { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); display: flex; gap: 8px; justify-content: space-between; }
+.barra-inf .btn { flex: 1; padding: 0 6px; white-space: nowrap; }
+.barra-inf #btn-siguiente { flex: 1.5; }
+
+.ficha { position: absolute; left: 10px; right: 10px; bottom: calc(80px + env(safe-area-inset-bottom)); background: #fff; border-radius: 16px; padding: 14px 16px; box-shadow: 0 4px 20px rgba(0,0,0,.25); max-height: 45vh; overflow-y: auto; }
+.ficha-cab { display: flex; align-items: center; gap: 10px; }
+.ficha-cab h3 { flex: 1; margin: 0; font-size: 1.05rem; }
+.punto { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.ficha p { margin: 8px 0; line-height: 1.45; font-size: .95rem; }
+.ficha table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.ficha td { padding: 6px 4px; border-top: 1px solid #e3e3e3; vertical-align: top; }
+.ficha td:first-child { font-weight: 600; width: 42%; }
+.ficha code { font-family: ui-monospace, Menlo, monospace; }
+
+/* Cuestionario */
+.progreso { margin: 0 0 6px; color: var(--suave); font-size: .9rem; }
+.opciones { display: flex; flex-direction: column; gap: 8px; }
+.opciones .btn { text-align: left; font-weight: 500; }
+.opciones .btn:disabled { opacity: .55; }
+.opciones .btn.correcta, .opciones .btn.incorrecta { opacity: 1; }
+.opciones .btn.correcta { background: #e3f4ec; border-color: var(--ok); color: var(--ok); }
+.opciones .btn.incorrecta { background: #fbe9e7; border-color: var(--mal); color: var(--mal); }
+.feedback { min-height: 1.5em; line-height: 1.45; }
+.res-num { font-size: 2.4rem; font-weight: 800; color: var(--azul); margin: 0; }
+
+/* MindAR coloca el vídeo y el canvas a pantalla completa */
+a-scene { position: fixed !important; inset: 0; }

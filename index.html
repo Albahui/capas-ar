@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Capas AR · Encapsulado TCP/IP en realidad aumentada</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="estilos.css">
+<script src="libs/aframe-v1.5.0.min.js"></script>
+<script src="libs/mindar-image-aframe.prod.js"></script>
+</head>
+<body>
+
+<!-- Pantalla 1: instrucciones -->
+<section id="inicio" class="pantalla activa" aria-labelledby="t-inicio">
+  <div class="tarjeta-ui">
+    <h1 id="t-inicio">Capas AR</h1>
+    <p class="sub">Mira cómo viaja una petición web por las capas de TCP/IP</p>
+    <img src="assets/tarjeta.png" alt="Tarjeta con el dibujo de un router" class="mini-tarjeta">
+    <ol class="pasos">
+      <li>Pulsa <strong>Empezar</strong> y deja que la web use la cámara.</li>
+      <li>Apunta con el móvil a la tarjeta del router.</li>
+      <li>Avanza capa a capa con los botones de abajo. Toca una caja para ver su cabecera.</li>
+    </ol>
+    <p class="privacidad">🔒 La cámara solo se usa en tu móvil. No se envía ninguna imagen ni dato a ningún servidor.</p>
+    <button id="btn-empezar" class="btn primario">Empezar</button>
+  </div>
+</section>
+
+<!-- Pantalla de ayuda si no hay permiso de cámara -->
+<section id="ayuda" class="pantalla" aria-labelledby="t-ayuda">
+  <div class="tarjeta-ui">
+    <h2 id="t-ayuda">No podemos usar la cámara</h2>
+    <p>Para ver el paquete en 3D, Capas AR necesita la cámara. Prueba esto:</p>
+    <ul class="pasos">
+      <li><strong>iPhone:</strong> toca «aA» en la barra de direcciones › Ajustes del sitio web › Cámara › Permitir.</li>
+      <li><strong>Android:</strong> toca el candado junto a la dirección › Permisos › Cámara › Permitir.</li>
+      <li>Comprueba que ninguna otra app esté usando la cámara.</li>
+    </ul>
+    <button id="btn-reintentar" class="btn primario">Reintentar</button>
+  </div>
+</section>
+
+<!-- Vista de RA: barras superior e inferior (los controles quedan en pantalla, no en la escena) -->
+<div id="hud" hidden>
+  <header class="barra-sup" role="status" aria-live="polite">
+    <span id="estado" class="estado buscando">Buscando la tarjeta…</span>
+    <span id="capa-actual" class="capa-actual">Capa 1 de 5 · Aplicación</span>
+  </header>
+
+  <div id="ficha" class="ficha" hidden role="dialog" aria-labelledby="ficha-titulo">
+    <div class="ficha-cab">
+      <span id="ficha-color" class="punto"></span>
+      <h3 id="ficha-titulo"></h3>
+      <button id="btn-cerrar-ficha" class="btn-icono" aria-label="Cerrar ficha">✕</button>
+    </div>
+    <p id="ficha-texto"></p>
+    <table id="ficha-campos"></table>
+  </div>
+
+  <footer class="barra-inf">
+    <button id="btn-reiniciar" class="btn-icono" aria-label="Reiniciar el recorrido">↺</button>
+    <button id="btn-anterior" class="btn-icono" aria-label="Capa anterior">‹</button>
+    <button id="btn-pausa" class="btn-icono" aria-label="Pausar animación">❚❚</button>
+    <button id="btn-cabecera" class="btn" aria-label="Ver cabecera de la capa actual">Cabecera</button>
+    <button id="btn-siguiente" class="btn primario" aria-label="Capa siguiente">Siguiente ›</button>
+  </footer>
+</div>
+
+<!-- Cuestionario -->
+<section id="cuestionario" class="pantalla" aria-labelledby="t-quiz">
+  <div class="tarjeta-ui">
+    <p class="progreso" id="quiz-progreso">Pregunta 1 de 3</p>
+    <h2 id="t-quiz"></h2>
+    <div id="quiz-opciones" class="opciones"></div>
+    <p id="quiz-feedback" class="feedback" aria-live="polite"></p>
+    <button id="btn-quiz-sig" class="btn primario" hidden>Siguiente</button>
+  </div>
+</section>
+
+<!-- Resultado -->
+<section id="resultado" class="pantalla" aria-labelledby="t-res">
+  <div class="tarjeta-ui">
+    <h2 id="t-res">Resultado</h2>
+    <p id="res-texto" class="res-num"></p>
+    <p id="res-msg"></p>
+    <button id="btn-repetir" class="btn primario">Repetir el recorrido</button>
+    <button id="btn-salir" class="btn">Volver al inicio</button>
+  </div>
+</section>
+
+<!-- Escena de RA (MindAR + A-Frame). autoStart desactivado: la cámara solo se pide al pulsar Empezar -->
+<a-scene id="escena"
+  mindar-image="imageTargetSrc: assets/tarjeta.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001; missTolerance: 10"
+  color-space="sRGB" renderer="colorManagement: true; antialias: true"
+  vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false" loading-screen="enabled: false">
+
+  <a-camera position="0 0 0" look-controls="enabled: false"
+    cursor="fuse: false; rayOrigin: mouse" raycaster="far: 10000; objects: .clicable"></a-camera>
+
+  <a-entity id="objetivo" mindar-image-target="targetIndex: 0">
+    <!-- El paquete flota sobre el router de la tarjeta -->
+    <a-entity id="paquete" position="0 0.02 0.12"
+      animation__giro="property: rotation; from: 0 -18 0; to: 0 18 0; dir: alternate; loop: true; dur: 3000; easing: easeInOutSine; pauseEvents: pausar; resumeEvents: reanudar">
+    </a-entity>
+    <a-entity id="bits" position="0 0.02 0.12" visible="false"></a-entity>
+  </a-entity>
+</a-scene>
+
+<script src="app.js"></script>
+</body>
+</html>
