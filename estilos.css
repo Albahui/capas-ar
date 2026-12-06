@@ -44,6 +44,10 @@ h2 { margin: 0 0 12px; font-size: 1.35rem; color: var(--azul); }
 .barra-inf .btn { flex: 1; padding: 0 6px; white-space: nowrap; }
 .barra-inf #btn-siguiente { flex: 1.5; }
 
+.fila-sup { display: flex; align-items: center; gap: 8px; }
+.fila-sup .estado { flex: 1; }
+.btn-mini { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--azul); background: #fff; color: var(--azul); font-size: 1rem; font-weight: 700; cursor: pointer; flex: none; }
+
 /* Pila de capas en la barra superior */
 .pila { display: flex; gap: 4px; margin-top: 4px; }
 .pila button { flex: 1; min-height: 34px; border-radius: 8px; border: 2px solid var(--c); background: #fff; color: var(--texto); font-size: .72rem; font-weight: 700; padding: 0 2px; cursor: pointer; }
