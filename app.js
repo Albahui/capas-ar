@@ -68,9 +68,16 @@ function mostrarPantalla(id) {
 }
 function sistemaAR() { return escena.systems['mindar-image-system']; }
 
+let camaraLista = false;
+let temporizadorCamara = null;
 function arrancarAR() {
   mostrarPantalla(null);
-  ponerEstado('buscando', 'Buscando la tarjeta…');
+  camaraLista = false;
+  ponerEstado('buscando', 'Abriendo la cámara…');
+  clearTimeout(temporizadorCamara);
+  temporizadorCamara = setTimeout(() => {
+    if (!camaraLista) ponerEstado('perdida', 'La cámara no responde. Recarga la página y vuelve a probar.');
+  }, 10000);
   const go = () => sistemaAR().start();
   if (escena.hasLoaded) go(); else escena.addEventListener('loaded', go, { once: true });
 }
@@ -81,6 +88,14 @@ function pararAR() {
 
 $('btn-empezar').addEventListener('click', () => { reiniciarRecorrido(); arrancarAR(); });
 $('btn-reintentar').addEventListener('click', () => mostrarPantalla('inicio'));
+// MindAR avisa cuando la cámara ya está funcionando y empieza a buscar la tarjeta
+escena.addEventListener('arReady', () => {
+  camaraLista = true;
+  clearTimeout(temporizadorCamara);
+  const v = document.querySelector('body > video');
+  if (v) { v.setAttribute('playsinline', ''); v.muted = true; v.play().catch(() => {}); }
+  ponerEstado('buscando', 'Cámara activa · Buscando la tarjeta…');
+});
 escena.addEventListener('arError', () => { pararAR(); $('hud').hidden = true; mostrarPantalla('ayuda'); });
 
 /* ---------- Estado de la detección (heurística 1: visibilidad del estado) ---------- */
