@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Capas AR · Encapsulado TCP/IP en realidad aumentada</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css?v=4">
+<link rel="stylesheet" href="estilos.css?v=5">
 <script src="aframe-v1.5.0.min.js"></script>
 <script src="mindar-image-aframe.prod.js"></script>
 </head>
@@ -44,7 +44,11 @@
 <!-- Vista de RA: barras superior e inferior (los controles quedan en pantalla, no en la escena) -->
 <div id="hud" hidden>
   <header class="barra-sup" role="status" aria-live="polite">
-    <span id="estado" class="estado buscando">Buscando la tarjeta…</span>
+    <div class="fila-sup">
+      <span id="estado" class="estado buscando">Buscando la tarjeta…</span>
+      <button id="btn-ayuda" class="btn-mini" aria-label="Ver instrucciones">?</button>
+      <button id="btn-salir-ar" class="btn-mini" aria-label="Salir al inicio">✕</button>
+    </div>
     <span id="capa-actual" class="capa-actual">Capa 1 de 5 · Aplicación</span>
     <!-- Pila de capas: dónde estoy y qué se ha añadido ya (se puede tocar para saltar) -->
     <nav id="pila" class="pila" aria-label="Capas de la pila TCP/IP"></nav>
@@ -116,6 +120,6 @@
   </a-entity>
 </a-scene>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
