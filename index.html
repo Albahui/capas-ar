@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Capas AR · Encapsulado TCP/IP en realidad aumentada</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="estilos.css?v=4">
 <script src="aframe-v1.5.0.min.js"></script>
 <script src="mindar-image-aframe.prod.js"></script>
 </head>
@@ -22,7 +22,7 @@
       <li>Apunta con el móvil a la tarjeta del router.</li>
       <li>Avanza capa a capa con los botones de abajo. Toca una caja para ver su cabecera.</li>
     </ol>
-    <p class="privacidad">La cámara solo se usa en tu móvil. No se envía ninguna imagen ni dato a ningún servidor.</p>
+    <p class="privacidad">🔒 La cámara solo se usa en tu móvil. No se envía ninguna imagen ni dato a ningún servidor.</p>
     <button id="btn-empezar" class="btn primario">Empezar</button>
   </div>
 </section>
@@ -46,7 +46,16 @@
   <header class="barra-sup" role="status" aria-live="polite">
     <span id="estado" class="estado buscando">Buscando la tarjeta…</span>
     <span id="capa-actual" class="capa-actual">Capa 1 de 5 · Aplicación</span>
+    <!-- Pila de capas: dónde estoy y qué se ha añadido ya (se puede tocar para saltar) -->
+    <nav id="pila" class="pila" aria-label="Capas de la pila TCP/IP"></nav>
   </header>
+
+  <!-- Resumen siempre visible de la capa actual (la ficha completa queda para quien quiera más) -->
+  <div id="resumen" class="resumen">
+    <p id="resumen-texto"></p>
+    <div id="resumen-datos" class="chips"></div>
+    <p id="resumen-pista" class="pista">Toca un bloque o «Cabecera» para ver todos los campos.</p>
+  </div>
 
   <div id="ficha" class="ficha" hidden role="dialog" aria-labelledby="ficha-titulo">
     <div class="ficha-cab">
@@ -107,6 +116,6 @@
   </a-entity>
 </a-scene>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
