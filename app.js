@@ -93,6 +93,10 @@ function arrancarAR() {
 }
 function pararAR() {
   try { sistemaAR().stop(); } catch (e) { /* aún no había arrancado */ }
+  // MindAR solo emite targetFound si el objetivo estaba oculto: lo ocultamos al parar
+  // para que, al volver a entrar, se vuelva a avisar de que se ha detectado la tarjeta
+  $('objetivo').object3D.visible = false;
+  clearTimeout(temporizadorPerdida);
   document.querySelectorAll('body > video').forEach((v) => v.remove());
 }
 
@@ -102,6 +106,9 @@ $('btn-reintentar').addEventListener('click', () => mostrarPantalla('inicio'));
 escena.addEventListener('arReady', () => {
   camaraLista = true;
   clearTimeout(temporizadorCamara);
+  // Justo antes de empezar a procesar la cámara: el objetivo empieza oculto,
+  // así MindAR avisará con targetFound en cuanto vea la tarjeta (también al repetir)
+  $('objetivo').object3D.visible = false;
   const v = document.querySelector('body > video');
   if (v) { v.setAttribute('playsinline', ''); v.muted = true; v.play().catch(() => {}); }
   ponerEstado('buscando', 'Cámara activa · Buscando la tarjeta…');
@@ -299,6 +306,23 @@ function abrirFicha(i) {
   $('resumen').hidden = true;
   $('resumen-pista').hidden = true;
 }
+// Ayuda dentro de la vista de RA (heurística 10): reutiliza el panel de la ficha
+function abrirAyuda() {
+  $('ficha-color').style.background = '#1d3557';
+  $('ficha-titulo').textContent = 'Cómo se usa';
+  $('ficha-texto').textContent = 'Apunta con el móvil a la tarjeta del router. Sobre ella verás el paquete, y cada capa le añade un bloque nuevo.';
+  $('ficha-campos').innerHTML = [
+    ['Siguiente ›', 'Añade la capa siguiente'], ['‹', 'Vuelve a la capa anterior'],
+    ['Pila de arriba', 'Toca una capa para ir directamente'], ['Un bloque o «Cabecera»', 'Muestra todos los campos'],
+    ['❚❚', 'Pausa el giro del paquete'], ['↺', 'Empieza el recorrido de nuevo'], ['✕', 'Sale al inicio']
+  ].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  $('ficha').hidden = false;
+  $('resumen').hidden = true;
+}
+$('btn-ayuda').addEventListener('click', abrirAyuda);
+// Salir al inicio desde la vista de RA (heurística 3)
+$('btn-salir-ar').addEventListener('click', () => { pararAR(); cerrarFicha(); mostrarPantalla('inicio'); });
+
 function cerrarFicha() { $('ficha').hidden = true; $('resumen').hidden = false; }
 $('btn-cabecera').addEventListener('click', () => abrirFicha(capa));
 $('btn-cerrar-ficha').addEventListener('click', cerrarFicha);
