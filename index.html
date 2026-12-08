@@ -22,7 +22,7 @@
       <li>Apunta con el móvil a la tarjeta del router.</li>
       <li>Avanza capa a capa con los botones de abajo. Toca una caja para ver su cabecera.</li>
     </ol>
-    <p class="privacidad">🔒 La cámara solo se usa en tu móvil. No se envía ninguna imagen ni dato a ningún servidor.</p>
+    <p class="privacidad">La cámara solo se usa en tu móvil. No se envía ninguna imagen ni dato a ningún servidor.</p>
     <button id="btn-empezar" class="btn primario">Empezar</button>
   </div>
 </section>
@@ -41,7 +41,7 @@
   </div>
 </section>
 
-<!-- Vista de RA: barras superior e inferior (los controles quedan en pantalla, no en la escena) -->
+<!-- Vista de RA: barras superior e inferior -->
 <div id="hud" hidden>
   <header class="barra-sup" role="status" aria-live="polite">
     <div class="fila-sup">
@@ -50,11 +50,11 @@
       <button id="btn-salir-ar" class="btn-mini" aria-label="Salir al inicio">✕</button>
     </div>
     <span id="capa-actual" class="capa-actual">Capa 1 de 5 · Aplicación</span>
-    <!-- Pila de capas: dónde estoy y qué se ha añadido ya (se puede tocar para saltar) -->
+    <!-- Pila de capas: dónde estoy y qué se ha añadido ya -->
     <nav id="pila" class="pila" aria-label="Capas de la pila TCP/IP"></nav>
   </header>
 
-  <!-- Resumen siempre visible de la capa actual (la ficha completa queda para quien quiera más) -->
+  <!-- Resumen siempre visible de la capa actual -->
   <div id="resumen" class="resumen">
     <p id="resumen-texto"></p>
     <div id="resumen-datos" class="chips"></div>
